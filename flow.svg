@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2990" width="1500" height="2990" role="img" aria-labelledby="heading desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
+<title id="heading">合并 SKU 全局数据流转图</title><desc id="desc">从子 SKU 002 查询申购 SKU 001 与条码 X003。普通商品按 001 采购入库，按申购收货仓拆分库存归属。发货、调拨先校验全仓可用量，再看货主与四海库存。计划发 3 件，货主可用 2 件时需从其他货主转入 1 件。三方仓库存按仓库和条码归集到主 SKU，订单保存条码，发货和入库按对应编码回写数量。三方仓以仓库和条码校验可用量，原条码不足时沿用原逻辑切换条码。WMS 发货贴标和打印产品条码按目的仓及条码查关联 SKU，匹配配置生成条码。</desc><defs>
+<marker id="a1e58c4" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#1e58c4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a007969" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#007969" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a6549ae" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#6549ae" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aaa500a" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#aa500a" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a526c87" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#526c87" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="abb303b" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#bb303b" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a167b57" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#167b57" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="1500" height="2640" fill="#ffffff" stroke="none" stroke-width="1.7" rx="0"/>
+<g role="group" aria-label="标题与编码">
+<g transform="translate(52 33) scale(1.4)">
+<path d="M16 1 31 9 16 17 1 9Z" fill="#3266dd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1 11.5 14.9 19v14L1 25.5Z" fill="#7b9ffa" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M31 11.5 17.1 19v14L31 25.5Z" fill="#2048b6" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8.2 5.25 23.3 13.35" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="117" y="72" fill="#102b4a" font-size="42" font-weight="700" text-anchor="start" >合并 SKU 全局数据流转图</text>
+<circle cx="830" cy="58" r="6" fill="#1e58c4"/>
+<text x="846" y="67" fill="#526c87" font-size="22" font-weight="500" text-anchor="start" >申购 SKU</text>
+<text x="954" y="68" fill="#1e58c4" font-size="27" font-weight="700" text-anchor="start" >001</text>
+<circle cx="1060" cy="58" r="6" fill="#6549ae"/>
+<text x="1076" y="67" fill="#526c87" font-size="22" font-weight="500" text-anchor="start" >输入 SKU</text>
+<text x="1184" y="68" fill="#6549ae" font-size="27" font-weight="700" text-anchor="start" >002</text>
+<circle cx="1290" cy="58" r="6" fill="#007969"/>
+<text x="1306" y="67" fill="#526c87" font-size="22" font-weight="500" text-anchor="start" >条码</text>
+<text x="1368" y="68" fill="#007969" font-size="27" font-weight="700" text-anchor="start" >X003</text>
+</g>
+<g role="group" aria-label="从选品到上架">
+<text x="52" y="135" fill="#1e58c4" font-size="28" font-weight="700" text-anchor="start" >01</text>
+<text x="108" y="135" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start" >申购、采购与上架</text>
+<path d="M361 125H985" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1447" y="134" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >普通商品按申购 SKU 采购，组合品沿用原流程</text>
+<rect x="52" y="188" width="198" height="141" fill="#f3effc" stroke="#d5c8f3" stroke-width="1.7" rx="14"/>
+<g transform="translate(131 198) scale(1.6666666666666667)">
+<path d="M2 4h10l10 10-8 8L2 10Z M7 7a1 1 0 1 1 0 2 1 1 0 1 1 0-2" fill="none" stroke="#6549ae" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="151" y="267" fill="#102b4a" font-size="24" font-weight="600" text-anchor="middle" >输入 SKU</text>
+<text x="151" y="313" fill="#6549ae" font-size="36" font-weight="700" text-anchor="middle" >002</text>
+<path d="M250 259 H272Q283 259 283 248V211Q283 200 294 200H315" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M299 200H315" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<path d="M250 259H272Q283 259 283 270V306Q283 317 294 317H315" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<circle cx="283" cy="259" r="4.4" fill="#1e58c4"/>
+<rect x="320" y="157" width="299" height="89" fill="#edf4ff" stroke="#c6d9f8" stroke-width="1.7" rx="11"/>
+<text x="341" y="193" fill="#1e58c4" font-size="25" font-weight="700" text-anchor="start" >查主 SKU</text>
+<text x="597" y="193" fill="#1e58c4" font-size="27" font-weight="700" text-anchor="end" >001</text>
+<text x="341" y="226" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >未维护时沿用 002</text>
+<rect x="320" y="273" width="299" height="89" fill="#eaf8f5" stroke="#b9e4da" stroke-width="1.7" rx="11"/>
+<text x="341" y="309" fill="#007969" font-size="25" font-weight="700" text-anchor="start" >查条码</text>
+<text x="597" y="309" fill="#007969" font-size="27" font-weight="700" text-anchor="end" >X003</text>
+<text x="341" y="343" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >从海外仓 SKU 管理取值</text>
+<path d="M619 200H687" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<path d="M619 317H687" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<path d="M695 157H963L997 191V362H695Z" fill="#ffffff" stroke="#ccdce9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M963 157V191H997" fill="#f5f8fc" stroke="#ccdce9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(714 173) scale(1.2083333333333333)">
+<path d="M5 2h10l5 5v15H5Z M15 2v6h5 M9 12h7 M9 16h5" fill="none" stroke="#1e58c4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="754" y="196" fill="#102b4a" font-size="26" font-weight="700" text-anchor="start" >申购单</text>
+<path d="M717 211H975" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="719" y="242" fill="#526c87" font-size="22" font-weight="400" text-anchor="start" >申购 SKU</text>
+<text x="972" y="242" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="end" >001</text>
+<text x="719" y="276" fill="#526c87" font-size="22" font-weight="400" text-anchor="start" >SKU</text>
+<text x="972" y="276" fill="#6549ae" font-size="24" font-weight="700" text-anchor="end" >002</text>
+<text x="719" y="310" fill="#526c87" font-size="22" font-weight="400" text-anchor="start" >条码</text>
+<text x="972" y="310" fill="#007969" font-size="24" font-weight="700" text-anchor="end" >X003</text>
+<text x="719" y="344" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >保留申购单号和收货仓</text>
+<path d="M998 259H1084" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<rect x="1091" y="157" width="357" height="205" fill="#edf4ff" stroke="#bcd3f7" stroke-width="1.7" rx="12"/>
+<g transform="translate(1113 175) scale(1.2916666666666667)">
+<path d="M9 4H5v17h14V4h-4 M9 2h6v4H9Z M8 13l3 3 5-6" fill="none" stroke="#1e58c4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1158" y="200" fill="#102b4a" font-size="27" font-weight="700" text-anchor="start" >申购审核</text>
+<text x="1116" y="248" fill="#1e58c4" font-size="29" font-weight="700" text-anchor="start" >仓库 + 条码 X003</text>
+<text x="1116" y="289" fill="#294762" font-size="22" font-weight="400" text-anchor="start" >在同一条记录中匹配</text>
+<text x="1116" y="332" fill="#aa500a" font-size="20" font-weight="500" text-anchor="start" >申购 SKU 不参与校验</text>
+<path d="M1168 363V382Q1168 396 1154 396H863Q848 396 848 412V425" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<rect x="938" y="380" width="120" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="998" y="403" fill="#1e58c4" font-size="20" font-weight="600" text-anchor="middle" >审核通过</text>
+<path d="M1333 363V425" fill="none" stroke="#aa500a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aaa500a)" stroke-dasharray="6 7"/>
+<rect x="1286.5" y="380" width="93" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="1333" y="403" fill="#aa500a" font-size="20" font-weight="600" text-anchor="middle" >未匹配</text>
+<rect x="1091" y="431" width="357" height="158" fill="#fff5e4" stroke="#f5d5a6" stroke-width="1.7" rx="12"/>
+<g transform="translate(1113 449) scale(1.2916666666666667)">
+<path d="M3 4h11l6 6M3 4v15h9M16 10h5 M14 4v6h3 M18 14v8M14 18h8" fill="none" stroke="#aa500a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1157" y="475" fill="#aa500a" font-size="25" font-weight="700" text-anchor="start" >用 001 注册条码</text>
+<text x="1114" y="520" fill="#294762" font-size="22" font-weight="400" text-anchor="start" >普通仓创建海外仓条码记录</text>
+<text x="1114" y="560" fill="#294762" font-size="22" font-weight="400" text-anchor="start" >三方仓向服务商申请条码</text>
+<rect x="695" y="431" width="302" height="158" fill="#edf4ff" stroke="#bcd3f7" stroke-width="1.7" rx="12"/>
+<g transform="translate(714 449) scale(1.2916666666666667)">
+<path d="M2 4h3l3 12h11l3-9H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0" fill="none" stroke="#1e58c4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="757" y="475" fill="#1e58c4" font-size="26" font-weight="700" text-anchor="start" >采购 SKU 001</text>
+<text x="717" y="519" fill="#294762" font-size="22" font-weight="400" text-anchor="start" >采购确认与采购管理</text>
+<text x="717" y="559" fill="#102b4a" font-size="22" font-weight="600" text-anchor="start" >X003 × 10，X004 × 5</text>
+<path d="M695 511H662" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M662 511V480Q662 469 650 469H625" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<path d="M662 511V540Q662 551 650 551H625" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<circle cx="662" cy="511" r="4" fill="#1e58c4"/>
+<rect x="52" y="419" width="567" height="80" fill="#ffffff" stroke="#b9dfdc" stroke-width="1.7" rx="11"/>
+<g transform="translate(72 442) scale(1.4166666666666667)">
+<path d="M6 8V3h12v5 M6 17H2V8h20v9h-4 M6 13h12v8H6Z M17 11h1" fill="none" stroke="#007969" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="119" y="468" fill="#007969" font-size="24" font-weight="700" text-anchor="start" >采购打印</text>
+<text x="248" y="453" fill="#294762" font-size="22" font-weight="400" text-anchor="start" >目的收货仓 + X003 查到 002</text>
+<text x="248" y="483" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >按 002 的规则生成条码</text>
+<rect x="52" y="512" width="567" height="77" fill="#ffffff" stroke="#bcd3f7" stroke-width="1.7" rx="11"/>
+<g transform="translate(72 533) scale(1.4166666666666667)">
+<path d="M2 22V8l10-6 10 6v14H2 M6 22V11h12v11 M6 15h12M6 18h12" fill="none" stroke="#1e58c4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="119" y="560" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="start" >入库上架</text>
+<text x="248" y="544" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >采购入库产品条码及上架用 001</text>
+<text x="248" y="574" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >分批多来源按待发货列表规则分配</text>
+</g>
+<g role="group" aria-label="OMS 与仓库库存变动">
+<text x="52" y="650" fill="#007969" font-size="28" font-weight="700" text-anchor="start" >02</text>
+<text x="108" y="650" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start" >库存归属</text>
+<path d="M251 640H425" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M469 590V672" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<path d="M507 640H935" fill="none" stroke="#ccdce9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1447" y="648" fill="#526c87" font-size="21" font-weight="400" text-anchor="end" >四海货主名下为共享库存，计算可用量时只计一次</text>
+<rect x="52" y="678" width="872" height="217" fill="#ffffff" stroke="#b9deda" stroke-width="1.7" rx="12"/>
+<path d="M53 735V691Q53 679 65 679H911Q923 679 923 691V735Z" fill="#eaf8f5" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(76 692) scale(1.2083333333333333)">
+<path d="M3 3h18v18H3Z M3 9h18M3 15h18M9 9v12" fill="none" stroke="#007969" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="117" y="716" fill="#007969" font-size="25" font-weight="700" text-anchor="start" >OMS 库存明细</text>
+<text x="900" y="715" fill="#102b4a" font-size="22" font-weight="600" text-anchor="end" >海外仓中转仓　·　SKU 001　·　在库 15 件</text>
+<text x="78" y="772" fill="#526c87" font-size="20" font-weight="400" text-anchor="start" >SKU</text>
+<text x="337" y="772" fill="#526c87" font-size="20" font-weight="400" text-anchor="start" >Bar Code</text>
+<text x="515" y="772" fill="#526c87" font-size="20" font-weight="400" text-anchor="start" >货主</text>
+<text x="895" y="772" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >在库数量</text>
+<text x="78" y="836" fill="#102b4a" font-size="27" font-weight="700" text-anchor="start" >001</text>
+<path d="M189 827H233Q243 827 243 817V812Q243 803 253 803H303 M233 827Q243 827 243 837V854Q243 863 253 863H303" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M273 803H306" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<path d="M273 863H306" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<text x="337" y="812" fill="#294762" font-size="23" font-weight="500" text-anchor="start" >X003</text>
+<text x="515" y="812" fill="#007969" font-size="23" font-weight="600" text-anchor="start" >泰国2仓</text>
+<text x="895" y="812" fill="#102b4a" font-size="25" font-weight="700" text-anchor="end" >10 件</text>
+<text x="337" y="871" fill="#294762" font-size="23" font-weight="500" text-anchor="start" >X004</text>
+<text x="515" y="871" fill="#007969" font-size="23" font-weight="600" text-anchor="start" >马来3号仓</text>
+<text x="895" y="871" fill="#102b4a" font-size="25" font-weight="700" text-anchor="end" >5 件</text>
+<path d="M335 833H899" fill="none" stroke="#dfebe9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="1012" y="678" width="436" height="217" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.7" rx="12"/>
+<g transform="translate(1036 693) scale(1.2083333333333333)">
+<path d="M2 22V8l10-6 10 6v14H2 M6 22V11h12v11 M6 15h12M6 18h12" fill="none" stroke="#007969" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1075" y="717" fill="#102b4a" font-size="25" font-weight="700" text-anchor="start" >仓库库存变动</text>
+<text x="1036" y="766" fill="#007969" font-size="21" font-weight="700" text-anchor="start" >盘盈</text>
+<text x="1164" y="766" fill="#294762" font-size="20" font-weight="400" text-anchor="start" >增加四海库存</text>
+<text x="1036" y="817" fill="#007969" font-size="21" font-weight="700" text-anchor="start" >盘亏</text>
+<text x="1164" y="817" fill="#294762" font-size="20" font-weight="400" text-anchor="start" >先扣四海，余量先进先出</text>
+<text x="1036" y="868" fill="#007969" font-size="21" font-weight="700" text-anchor="start" >取消发货单</text>
+<text x="1164" y="868" fill="#294762" font-size="20" font-weight="400" text-anchor="start" >回补至收货仓货主</text>
+<path d="M1011 788H932" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<text x="968" y="771" fill="#007969" font-size="19" font-weight="600" text-anchor="middle" >更新</text>
+</g>
+<g role="group" aria-label="发货与调拨校验">
+<text x="52" y="962" fill="#1e58c4" font-size="28" font-weight="700" text-anchor="start" >03</text>
+<text x="108" y="962" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start" >发货与调拨</text>
+<path d="M285 952H377" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1447" y="961" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >独立示例　全仓可用 8 件，所选货主 1 件 + 四海 1 件 = 货主可用 2 件</text>
+<path d="M420 896V965Q420 976 409 976H399Q388 976 388 986" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M388 983V990" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<path d="M420 965Q420 976 431 976H1105Q1116 976 1116 987V990" fill="none" stroke="#007969" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<text x="446" y="959" fill="#007969" font-size="20" font-weight="600" text-anchor="start" >按仓库和 SKU 取可用量</text>
+<rect x="52" y="994" width="667" height="146" fill="#edf4ff" stroke="#c1d8f7" stroke-width="1.7" rx="12"/>
+<g transform="translate(76 1012) scale(1.4166666666666667)">
+<path d="M2 17V5h13v12h-5 M15 9h4l3 4v4h-2 M4.5 17h-2 M8.5 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0" fill="none" stroke="#1e58c4" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="125" y="1040" fill="#1e58c4" font-size="26" font-weight="700" text-anchor="start" >海外仓发货计划</text>
+<text x="696" y="1039" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >按发货仓和发货 SKU 查询</text>
+<text x="77" y="1082" fill="#102b4a" font-size="22" font-weight="600" text-anchor="start" >货主可用数量 = 当前收货仓货主可用量 + 四海可用量</text>
+<text x="77" y="1119" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >发货单详情显示「货主可用库存」，取值相同。</text>
+<rect x="781" y="994" width="667" height="146" fill="#eaf8f5" stroke="#b4ddda" stroke-width="1.7" rx="12"/>
+<g transform="translate(807 1014) scale(1.25)">
+<path d="M3 7h18l-5-5 M21 17H3l5 5" fill="none" stroke="#007969" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="850" y="1040" fill="#007969" font-size="26" font-weight="700" text-anchor="start" >创建调拨单</text>
+<text x="1423" y="1039" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >仓间调拨、搬仓、平台移回</text>
+<text x="806" y="1082" fill="#102b4a" font-size="22" font-weight="600" text-anchor="start" >货主可用库存 = 调出货主可用量 + 四海可用量</text>
+<text x="806" y="1119" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >调入中转仓 → 按每批实际上架量增加调入货主库存</text>
+<path d="M388 1141V1201" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<path d="M1116 1141V1158Q1116 1171 1100 1171H472Q459 1171 459 1183V1201" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<rect x="657" y="1156" width="302" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="808" y="1179" fill="#007969" font-size="20" font-weight="600" text-anchor="middle" >调拨发起和审核通过时均校验</text>
+<rect x="52" y="1208" width="470" height="100" fill="#ffffff" stroke="#adc7eb" stroke-width="2.4" rx="12"/>
+<text x="287" y="1249" fill="#102b4a" font-size="26" font-weight="700" text-anchor="middle" >数量 ≤ 全仓可用库存？</text>
+<text x="287" y="1285" fill="#526c87" font-size="21" font-weight="400" text-anchor="middle" >同一仓库、同一 SKU 共 8 件</text>
+<path d="M523 1258H599" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<rect x="545" y="1221" width="30" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="560" y="1244" fill="#1e58c4" font-size="20" font-weight="600" text-anchor="middle" >是</text>
+<rect x="606" y="1208" width="394" height="100" fill="#ffffff" stroke="#adc7eb" stroke-width="2.4" rx="12"/>
+<text x="803" y="1249" fill="#102b4a" font-size="25" font-weight="700" text-anchor="middle" >数量 ≤ 货主可用库存？</text>
+<text x="803" y="1285" fill="#526c87" font-size="21" font-weight="400" text-anchor="middle" >货主与四海合计 2 件</text>
+<path d="M1001 1258H1076" fill="none" stroke="#aa500a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aaa500a)"/>
+<rect x="1022" y="1221" width="32" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="1038" y="1244" fill="#aa500a" font-size="20" font-weight="600" text-anchor="middle" >否</text>
+<path d="M287 1309V1360" fill="none" stroke="#bb303b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#abb303b)"/>
+<rect x="268.5" y="1318" width="37" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="287" y="1341" fill="#bb303b" font-size="20" font-weight="600" text-anchor="middle" >否</text>
+<path d="M803 1309V1360" fill="none" stroke="#167b57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a167b57)"/>
+<rect x="784.5" y="1318" width="37" height="30" fill="#ffffff" stroke="none" stroke-width="1.7" rx="4"/>
+<text x="803" y="1341" fill="#167b57" font-size="20" font-weight="600" text-anchor="middle" >是</text>
+<rect x="52" y="1366" width="470" height="75" fill="#fff1f0" stroke="none" stroke-width="1.7" rx="9"/>
+<g transform="translate(77 1387) scale(1.375)">
+<path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0 M8 8l8 8M16 8l-8 8" fill="none" stroke="#bb303b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="120" y="1412" fill="#bb303b" font-size="25" font-weight="700" text-anchor="start" >9 件</text>
+<text x="197" y="1412" fill="#bb303b" font-size="23" font-weight="600" text-anchor="start" >全仓少 1 件，拦截操作</text>
+<rect x="606" y="1366" width="394" height="75" fill="#eaf8f5" stroke="none" stroke-width="1.7" rx="9"/>
+<g transform="translate(636 1387) scale(1.375)">
+<path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0 M8 12l3 3 5-6" fill="none" stroke="#167b57" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="688" y="1412" fill="#167b57" font-size="25" font-weight="700" text-anchor="start" >2 件</text>
+<text x="769" y="1412" fill="#167b57" font-size="23" font-weight="600" text-anchor="start" >无需额外调拨</text>
+<rect x="1083" y="1208" width="365" height="233" fill="#fff5e4" stroke="#f6d2a1" stroke-width="1.7" rx="12"/>
+<text x="1105" y="1250" fill="#bb303b" font-size="26" font-weight="700" text-anchor="start" >3 件</text>
+<text x="1183" y="1250" fill="#aa500a" font-size="24" font-weight="700" text-anchor="start" >标红，需转入 1 件</text>
+<path d="M1106 1268H1426" fill="none" stroke="#efd6ae" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1106" y="1301" fill="#aa500a" font-size="21" font-weight="700" text-anchor="start" >发货</text>
+<text x="1172" y="1301" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >确认调出、调入货主，</text>
+<text x="1172" y="1331" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >审核通过后生成调拨单。</text>
+<text x="1106" y="1374" fill="#aa500a" font-size="21" font-weight="700" text-anchor="start" >调拨</text>
+<text x="1172" y="1374" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >确认其他货主转出量，</text>
+<text x="1172" y="1406" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >补给本单调出货主。</text>
+</g>
+<g role="group" aria-label="调拨前后对比">
+<path d="M1266 1442V1489" fill="none" stroke="#aa500a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aaa500a)"/>
+<path d="M52 1470H1225 M1309 1470H1448" fill="none" stroke="#ccdce9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="52" y="1520" fill="#aa500a" font-size="26" font-weight="700" text-anchor="start" >发货示例</text>
+<text x="193" y="1520" fill="#102b4a" font-size="27" font-weight="700" text-anchor="start" >泰国2仓计划发 3 件，差 1 件</text>
+<text x="1447" y="1520" fill="#294762" font-size="23" font-weight="600" text-anchor="end" >审核确认后，马来3号仓转给泰国2仓 1 件</text>
+<text x="52" y="1590" fill="#102b4a" font-size="25" font-weight="700" text-anchor="start" >调拨前</text>
+<rect x="178" y="1553" width="103" height="58" fill="#58718b" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="229.5" y="1590" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >四海 1</text>
+<rect x="286" y="1553" width="103" height="58" fill="#2460c7" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="337.5" y="1590" fill="#ffffff" font-size="19" font-weight="600" text-anchor="middle" >泰国2仓 1</text>
+<rect x="394" y="1553" width="643" height="58" fill="#087f72" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="715.5" y="1590" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >马来3号仓 6</text>
+<text x="1082" y="1591" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="start" >货主可用 2 件</text>
+<text x="1447" y="1591" fill="#102b4a" font-size="23" font-weight="600" text-anchor="end" >全仓可用 8 件</text>
+<text x="52" y="1675" fill="#102b4a" font-size="25" font-weight="700" text-anchor="start" >调拨后</text>
+<rect x="178" y="1638" width="103" height="58" fill="#58718b" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="229.5" y="1675" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >四海 1</text>
+<rect x="286" y="1638" width="211" height="58" fill="#2460c7" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="391.5" y="1675" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >泰国2仓 2</text>
+<rect x="502" y="1638" width="535" height="58" fill="#087f72" stroke="none" stroke-width="1.7" rx="6"/>
+<text x="769.5" y="1675" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >马来3号仓 5</text>
+<text x="1082" y="1676" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="start" >货主可用 3 件</text>
+<text x="1447" y="1676" fill="#102b4a" font-size="23" font-weight="600" text-anchor="end" >全仓可用 8 件</text>
+<path d="M395 1611H500L500 1638H395Z" fill="#ffe1b7" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M447 1612V1635" fill="none" stroke="#aa500a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aaa500a)"/>
+<text x="52" y="1747" fill="#294762" font-size="22" font-weight="500" text-anchor="start" >仅调整同一发货仓内的库存归属，发货扣减前全仓仍有 8 件。</text>
+<text x="1447" y="1747" fill="#526c87" font-size="21" font-weight="400" text-anchor="end" >仓间调拨、搬仓和平台移回需审核</text>
+</g>
+<g role="group" aria-label="单据调拨 · 同仓转移"><rect x="52" y="1772" width="1396" height="66" rx="10" fill="#edf4ff" stroke="#b9d0ef"/><text x="78" y="1814" fill="#1e58c4" font-size="24" font-weight="700">单据调拨 · 同仓转移</text><text x="364" y="1813" font-size="22" fill="#102b4a">选择调出货主和调入货主 → 添加产品明细 → 执行货主库存转移 → 已完成</text></g><g transform="translate(0 80)" role="group" aria-label="中转仓扣减货主选择">
+<text x="52" y="1817" fill="#007969" font-size="28" font-weight="700" text-anchor="start" >04</text>
+<text x="108" y="1817" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start" >中转仓出库扣减</text>
+<path d="M340 1807H850" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1447" y="1816" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >独立示例　SKU 001 报损 2 件，扣减马来3号仓库存</text>
+<rect x="52" y="1847" width="445" height="158" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.7" rx="12"/>
+<text x="78" y="1886" fill="#102b4a" font-size="22" font-weight="700" text-anchor="start" >采购退货单</text>
+<text x="231" y="1886" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >按 PO 归属仓扣减</text>
+<path d="M78 1900H470" fill="none" stroke="#ccdce9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="78" y="1936" fill="#102b4a" font-size="22" font-weight="700" text-anchor="start" >组拆换码单</text>
+<text x="231" y="1936" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >选择货主</text>
+<path d="M78 1952H470" fill="none" stroke="#ccdce9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="78" y="1986" fill="#102b4a" font-size="21" font-weight="700" text-anchor="start" >借物、报损、小B销售</text>
+<text x="314" y="1986" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >选择货主</text>
+<path d="M498 1925H566" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<rect x="573" y="1847" width="378" height="158" fill="#eaf8f5" stroke="#b4ddda" stroke-width="1.7" rx="12"/>
+<text x="762" y="1887" fill="#294762" font-size="23" font-weight="600" text-anchor="middle" >出库中转仓 + SKU</text>
+<text x="762" y="1938" fill="#007969" font-size="27" font-weight="700" text-anchor="middle" >按单据确定货主</text>
+<text x="762" y="1980" fill="#294762" font-size="21" font-weight="400" text-anchor="middle" >扣减对应货主名下的库存</text>
+<path d="M953 1925H1020" fill="none" stroke="#007969" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<rect x="1028" y="1847" width="420" height="158" fill="#edf4ff" stroke="#c1d8f7" stroke-width="1.7" rx="12"/>
+<text x="1054" y="1886" fill="#102b4a" font-size="23" font-weight="600" text-anchor="start" >马来3号仓</text>
+<text x="1422" y="1886" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="end" >6 件 → 4 件</text>
+<text x="1054" y="1931" fill="#102b4a" font-size="23" font-weight="600" text-anchor="start" >全仓可用</text>
+<text x="1422" y="1931" fill="#1e58c4" font-size="24" font-weight="700" text-anchor="end" >8 件 → 6 件</text>
+<path d="M1054 1949H1422" fill="none" stroke="#c9dbef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1054" y="1984" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >其他归属方不变，关联原出库单号</text>
+</g>
+<g role="group" aria-label="中转仓库存扣减"><rect x="52" y="2107" width="1396" height="66" rx="10" fill="#edf4ff" stroke="#b9d0ef"/><text x="78" y="2149" fill="#1e58c4" font-size="24" font-weight="700">中转仓库存扣减</text><text x="364" y="2148" font-size="22" fill="#102b4a">所有扣减业务 → 按收货仓和 SKU 定位待发货列表 → 按本次实际扣减数量同步扣减</text></g><g transform="translate(0 160)" role="group" aria-label="三方仓交互">
+<text x="52" y="2073" fill="#1e58c4" font-size="28" font-weight="700" text-anchor="start" >05</text>
+<text x="108" y="2073" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start" >三方仓交互</text>
+<path d="M286 2063H742" fill="none" stroke="#ccdce9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1447" y="2072" fill="#526c87" font-size="20" font-weight="400" text-anchor="end" >同步库存按主 SKU 展示，校验库存按仓库和条码取值</text>
+<rect x="52" y="2106" width="1396" height="60" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.2" rx="9"/>
+<rect x="52" y="2106" width="180" height="60" fill="#007969" stroke="none" stroke-width="1.7" rx="9"/>
+<text x="142" y="2144" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >库存同步</text>
+<text x="260" y="2144" fill="#102b4a" font-size="21" font-weight="500" text-anchor="start" >甲仓返回 X003 库存 12 件</text>
+<path d="M575 2136h45" fill="none" stroke="#007969" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<text x="814" y="2144" fill="#007969" font-size="21" font-weight="600" text-anchor="middle" >按甲仓 + X003 查主 SKU</text>
+<path d="M1007 2136h41" fill="none" stroke="#007969" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a007969)"/>
+<text x="1070" y="2144" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >甲仓的 001 下显示 12 件</text>
+<rect x="52" y="2176" width="1396" height="60" fill="#ffffff" stroke="#ccdce9" stroke-width="1.2" rx="9"/>
+<rect x="52" y="2176" width="180" height="60" fill="#1e58c4" stroke="none" stroke-width="1.7" rx="9"/>
+<text x="142" y="2214" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >订单条码</text>
+<text x="260" y="2214" fill="#102b4a" font-size="21" font-weight="500" text-anchor="start" >订单映射 SKU 为 002</text>
+<path d="M575 2206h45" fill="none" stroke="#1e58c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<text x="814" y="2214" fill="#1e58c4" font-size="21" font-weight="600" text-anchor="middle" >按发货仓 + 002 查条码</text>
+<path d="M1007 2206h41" fill="none" stroke="#1e58c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<text x="1070" y="2214" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >保存 X003，换仓或换 SKU 时更新</text>
+<rect x="52" y="2246" width="1396" height="60" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.2" rx="9"/>
+<rect x="52" y="2246" width="180" height="60" fill="#1e58c4" stroke="none" stroke-width="1.7" rx="9"/>
+<text x="142" y="2284" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >发货回查</text>
+<text x="260" y="2284" fill="#102b4a" font-size="21" font-weight="500" text-anchor="start" >订单返回 X003 已发 3 件</text>
+<path d="M575 2276h45" fill="none" stroke="#1e58c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<text x="814" y="2284" fill="#1e58c4" font-size="21" font-weight="600" text-anchor="middle" >按仓库 + 条码匹配订单行</text>
+<path d="M1007 2276h41" fill="none" stroke="#1e58c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1e58c4)"/>
+<text x="1070" y="2284" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >对应明细的已发数量为 3 件</text>
+<rect x="52" y="2316" width="1396" height="60" fill="#ffffff" stroke="#ccdce9" stroke-width="1.2" rx="9"/>
+<rect x="52" y="2316" width="180" height="60" fill="#6549ae" stroke="none" stroke-width="1.7" rx="9"/>
+<text x="142" y="2354" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >创建入库单</text>
+<text x="260" y="2354" fill="#102b4a" font-size="21" font-weight="500" text-anchor="start" >调拨单或发货单发往甲仓</text>
+<path d="M575 2346h45" fill="none" stroke="#6549ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6549ae)"/>
+<text x="814" y="2354" fill="#6549ae" font-size="21" font-weight="600" text-anchor="middle" >按收货仓与明细查条码绑定关系</text>
+<path d="M1007 2346h41" fill="none" stroke="#6549ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6549ae)"/>
+<text x="1070" y="2354" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >传 X003，要求客户 SKU 时传 002</text>
+<rect x="52" y="2386" width="1396" height="60" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.2" rx="9"/>
+<rect x="52" y="2386" width="180" height="60" fill="#6549ae" stroke="none" stroke-width="1.7" rx="9"/>
+<text x="142" y="2424" fill="#ffffff" font-size="22" font-weight="600" text-anchor="middle" >入库回查</text>
+<text x="260" y="2424" fill="#102b4a" font-size="21" font-weight="500" text-anchor="start" >入库单返回 X003 或客户 SKU</text>
+<path d="M575 2416h45" fill="none" stroke="#6549ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6549ae)"/>
+<text x="814" y="2424" fill="#6549ae" font-size="21" font-weight="600" text-anchor="middle" >在该仓按返回编码反查条码</text>
+<path d="M1007 2416h41" fill="none" stroke="#6549ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a6549ae)"/>
+<text x="1070" y="2424" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >匹配原入库明细并回写实收数量</text>
+</g>
+<g role="group" aria-label="三方仓可用库存校验"><text x="52" y="2663" fill="#1e58c4" font-size="28" font-weight="700" text-anchor="start">06</text><text x="108" y="2663" fill="#102b4a" font-size="29" font-weight="700" text-anchor="start">三方仓可用库存校验</text><path d="M392 2653H843" stroke="#ccdce9" stroke-width="1.6"/><text x="1447" y="2662" fill="#526c87" font-size="20" font-weight="400" text-anchor="end">甲仓示例　主 SKU 001 可用 17 件，当前条码 X003 可用 12 件</text><rect x="52" y="2714" width="329" height="108" rx="12" fill="#edf4ff" stroke="#bdcff7" stroke-width="1.6"/><text x="76" y="2755" fill="#1e58c4" font-size="25" font-weight="700" text-anchor="start">仓库 + barcode</text><text x="76" y="2794" fill="#294762" font-size="22" font-weight="500" text-anchor="start">甲仓 + X003 → 可用 12 件</text><path d="M382 2768H449" fill="none" stroke="#1e58c4" stroke-width="3" stroke-linejoin="round" marker-end="url(#a1e58c4)"/><rect x="456" y="2714" width="358" height="108" rx="12" fill="#f5f8fc" stroke="#ccdce9" stroke-width="1.6"/><text x="635" y="2756" fill="#102b4a" font-size="23" font-weight="700" text-anchor="middle">需求量 ≤ 当前条码可用量？</text><text x="635" y="2794" fill="#526c87" font-size="21" font-weight="400" text-anchor="middle">按当前条码单独判断</text><path d="M815 2768H852V2725H907" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" marker-end="url(#a007969)"/><path d="M815 2768H852V2818H907" fill="none" stroke="#aa500a" stroke-width="3" stroke-linejoin="round" marker-end="url(#aaa500a)"/><rect x="913" y="2686" width="535" height="76" rx="12" fill="#eaf8f5" stroke="#b4ddda" stroke-width="1.6"/><text x="935" y="2733" fill="#007969" font-size="23" font-weight="700" text-anchor="start">充足</text><text x="1010" y="2733" fill="#294762" font-size="22" font-weight="500" text-anchor="start">申请 12 件，当前条码校验通过。</text><rect x="913" y="2775" width="535" height="92" rx="12" fill="#fff5e4" stroke="#f5d5a6" stroke-width="1.6"/><text x="935" y="2810" fill="#aa500a" font-size="23" font-weight="700" text-anchor="start">不足</text><text x="1010" y="2810" fill="#294762" font-size="22" font-weight="500" text-anchor="start">申请 13 件，沿用原逻辑切换条码。</text><text x="1010" y="2846" fill="#294762" font-size="21" font-weight="500" text-anchor="start">按仓库 + 新条码重新校验可用库存。</text></g><g role="group" aria-label="WMS 三方仓发货打印"><rect x="52" y="2892" width="1396" height="68" rx="12" fill="#edf4ff" stroke="#b9d0ef" stroke-width="1.6"/><text x="76" y="2935" fill="#1e58c4" font-size="23" font-weight="700" text-anchor="start">WMS 贴标与产品条码打印</text><text x="421" y="2935" fill="#294762" font-size="22" font-weight="500" text-anchor="start">目的三方仓 + X003 → 查到关联 SKU 002 → 匹配打印条码配置规则 → 生成条码</text></g></svg>
