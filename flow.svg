@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2990" width="1500" height="2990" role="img" aria-labelledby="heading desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Source Han Sans SC, sans-serif">
-<title id="heading">合并 SKU 全局数据流转图</title><desc id="desc">从子 SKU 002 查询申购 SKU 001 与条码 X003。普通商品按 001 采购入库，按申购收货仓拆分库存归属。发货、调拨先校验全仓可用量，再看货主与四海库存。计划发 3 件，货主可用 2 件时需从其他货主转入 1 件。三方仓库存按仓库和条码归集到主 SKU，订单保存条码，发货和入库按对应编码回写数量。三方仓以仓库和条码校验可用量，原条码不足时沿用原逻辑切换条码。WMS 发货贴标和打印产品条码按目的仓及条码查关联 SKU，匹配配置生成条码。</desc><defs>
+<title id="heading">合并 SKU 全局数据流转图</title><desc id="desc">从子 SKU 002 查询申购 SKU 001 与条码 X003。普通商品按 001 采购入库，按申购收货仓拆分库存归属。发货、调拨先校验全仓可用量，再看货主与四海库存。计划发 3 件，货主可用 2 件时需从其他货主转入 1 件。三方仓库存按仓库和条码归集到主 SKU，订单保存条码，发货和入库按对应编码回写数量。三方仓以仓库和条码校验可用量，原条码不足时沿用原逻辑切换条码。WMS 发货贴标和打印产品条码按目的仓及条码查关联 SKU，匹配配置生成条码。组拆换码的产出商品上架时继承原单货主。</desc><defs>
 <marker id="a1e58c4" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#1e58c4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="a007969" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#007969" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="a6549ae" orient="auto" markerWidth="16" markerHeight="16" refX="13" refY="8" markerUnits="userSpaceOnUse"><path d="M3 2 L13 8 L3 14" stroke="#6549ae" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -266,7 +266,7 @@
 <text x="231" y="1886" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >按 PO 归属仓扣减</text>
 <path d="M78 1900H470" fill="none" stroke="#ccdce9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 <text x="78" y="1936" fill="#102b4a" font-size="22" font-weight="700" text-anchor="start" >组拆换码单</text>
-<text x="231" y="1936" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >选择货主</text>
+<text x="231" y="1936" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >选择货主，产出上架继承</text>
 <path d="M78 1952H470" fill="none" stroke="#ccdce9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 <text x="78" y="1986" fill="#102b4a" font-size="21" font-weight="700" text-anchor="start" >借物、报损、小B销售</text>
 <text x="314" y="1986" fill="#294762" font-size="21" font-weight="400" text-anchor="start" >选择货主</text>
